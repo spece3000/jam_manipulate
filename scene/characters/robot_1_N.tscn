@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://c2xpyfth0taea"]
+
+[ext_resource type="Script" uid="uid://2d8cqnppnru1" path="res://code/characters/robot_1_n.gd" id="1_anwsb"]
+[ext_resource type="Texture2D" uid="uid://dmv7r1csimoas" path="res://assets/character/монстры.svg" id="1_wc0iy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_anwsb"]
+atlas = ExtResource("1_wc0iy")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4edpx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_anwsb")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vgj8q"]
+radius = 56.0
+height = 194.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4edpx"]
+size = Vector2(121, 197)
+
+[node name="robot_1_N" type="CharacterBody2D" unique_id=179062141]
+collision_layer = 8
+collision_mask = 43
+script = ExtResource("1_anwsb")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1127122836]
+sprite_frames = SubResource("SpriteFrames_4edpx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=142904786]
+position = Vector2(0, 31)
+shape = SubResource("CapsuleShape2D_vgj8q")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=73044071]
+collision_layer = 8
+collision_mask = 34
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=427263306]
+position = Vector2(-0.5, 31.5)
+shape = SubResource("RectangleShape2D_4edpx")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]

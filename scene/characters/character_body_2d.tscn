@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://cbyqkil08n0aa"]
+
+[ext_resource type="Script" uid="uid://djy1r0j23brr" path="res://code/characters/character_body_2d.gd" id="1_ft3jx"]
+[ext_resource type="Texture2D" uid="uid://7taej3u76cc8" path="res://assets/character/робот.svg" id="1_hyfel"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ft3jx"]
+atlas = ExtResource("1_hyfel")
+region = Rect2(768, 1024, 256, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1xt01"]
+atlas = ExtResource("1_hyfel")
+region = Rect2(0, 0, 256, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lljvi"]
+atlas = ExtResource("1_hyfel")
+region = Rect2(256, 0, 256, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1mirf"]
+atlas = ExtResource("1_hyfel")
+region = Rect2(512, 0, 256, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lmd84"]
+atlas = ExtResource("1_hyfel")
+region = Rect2(768, 0, 256, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lbty0"]
+atlas = ExtResource("1_hyfel")
+region = Rect2(1024, 0, 256, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_77p82"]
+atlas = ExtResource("1_hyfel")
+region = Rect2(0, 1024, 256, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h1rsv"]
+atlas = ExtResource("1_hyfel")
+region = Rect2(256, 1024, 256, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ylbor"]
+atlas = ExtResource("1_hyfel")
+region = Rect2(512, 1024, 256, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gp27m"]
+atlas = ExtResource("1_hyfel")
+region = Rect2(768, 1024, 256, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a6mq1"]
+atlas = ExtResource("1_hyfel")
+region = Rect2(0, 512, 256, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fdgtj"]
+atlas = ExtResource("1_hyfel")
+region = Rect2(256, 512, 256, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ax8op"]
+atlas = ExtResource("1_hyfel")
+region = Rect2(512, 512, 256, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_chw5s"]
+atlas = ExtResource("1_hyfel")
+region = Rect2(768, 512, 256, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4edpx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ft3jx")
+}],
+"loop": 1,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1xt01")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lljvi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1mirf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lmd84")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lbty0")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_77p82")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h1rsv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ylbor")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gp27m")
+}],
+"loop": 0,
+"name": &"jump",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a6mq1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fdgtj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ax8op")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_chw5s")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vgj8q"]
+radius = 95.0
+height = 456.0
+
+[node name="hero" type="CharacterBody2D" unique_id=1405381426]
+collision_layer = 2
+collision_mask = 25
+script = ExtResource("1_ft3jx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1836398471]
+sprite_frames = SubResource("SpriteFrames_4edpx")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.79715645
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1910459058]
+position = Vector2(0, 29)
+shape = SubResource("CapsuleShape2D_vgj8q")
+
+[node name="Timer" type="Timer" parent="." unique_id=1362860741]
+wait_time = 10.0
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
