@@ -27,7 +27,7 @@ size = Vector2(121, 197)
 
 [node name="robot_1_N" type="CharacterBody2D" unique_id=179062141]
 collision_layer = 8
-collision_mask = 43
+collision_mask = 11
 script = ExtResource("1_anwsb")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1127122836]

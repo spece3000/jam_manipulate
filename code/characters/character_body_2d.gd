@@ -9,6 +9,7 @@ extends CharacterBody2D
 var health = 3
 
 func _ready() -> void:
+	add_to_group("player")
 	Events.take_damage_hero.connect(take_damage)
 	Events.get_batery.connect(get_batery)
 

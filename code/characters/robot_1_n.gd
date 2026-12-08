@@ -53,7 +53,6 @@ func _process(delta: float) -> void:
 		is_dragging = true
 		was_thrown = false
 		velocity = Vector2.ZERO
-		Globals.start_pickup_cooldown()
 		last_mouse_position = get_global_mouse_position()
 
 	if is_dragging:
@@ -63,6 +62,7 @@ func _process(delta: float) -> void:
 		global_position = current_mouse
 
 	if Input.is_action_just_released("mouse") and is_dragging:
+		Globals.start_pickup_cooldown()
 		is_dragging = false
 		was_thrown = true
 		has_left_ground = false

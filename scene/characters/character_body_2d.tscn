@@ -130,7 +130,7 @@ height = 456.0
 
 [node name="hero" type="CharacterBody2D" unique_id=1405381426]
 collision_layer = 2
-collision_mask = 25
+collision_mask = 9
 script = ExtResource("1_ft3jx")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1836398471]

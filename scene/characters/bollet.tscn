@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://pho1smssakn2"]
+
+[ext_resource type="Script" uid="uid://dq2q2apncmmo6" path="res://code/characters/bollet.gd" id="1_nu7q4"]
+[ext_resource type="Texture2D" uid="uid://c2op00iokwgnl" path="res://assets/character/пуля.svg" id="1_sdvh5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4edpx"]
+size = Vector2(34, 13)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vgj8q"]
+size = Vector2(39, 20)
+
+[node name="bollet" type="CharacterBody2D" unique_id=1452399559]
+collision_layer = 16
+collision_mask = 3
+script = ExtResource("1_nu7q4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=559720586]
+position = Vector2(0, 4.000003)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_sdvh5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1612345286]
+position = Vector2(1, -0.5)
+shape = SubResource("RectangleShape2D_4edpx")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1094370918]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=285440421]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_vgj8q")
+
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]

@@ -3,9 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://bfv3lnlmbiajl" path="res://assets/environment/lab_tileset.svg" id="1_e4eyg"]
 [ext_resource type="Texture2D" uid="uid://ch6pxr47kkmfh" path="res://assets/environment/ground/Platformer - Ground 02.png" id="2_sybje"]
 [ext_resource type="PackedScene" uid="uid://cbyqkil08n0aa" path="res://scene/characters/character_body_2d.tscn" id="3_sybje"]
-[ext_resource type="PackedScene" uid="uid://c2xpyfth0taea" path="res://scene/characters/robot_1_N.tscn" id="4_3gix2"]
-[ext_resource type="PackedScene" uid="uid://cv33stptl8bru" path="res://scene/environment/base_environment.tscn" id="5_tba4a"]
-[ext_resource type="PackedScene" uid="uid://cbocan0ir3qd3" path="res://scene/environment/batery.tscn" id="6_v5l3p"]
+[ext_resource type="PackedScene" uid="uid://cv33stptl8bru" path="res://scene/environment/base_environment.tscn" id="4_3gix2"]
+[ext_resource type="PackedScene" uid="uid://c2xpyfth0taea" path="res://scene/characters/robot_1_N.tscn" id="5_tba4a"]
+[ext_resource type="PackedScene" uid="uid://byiydepr7d3gn" path="res://scene/environment/stone.tscn" id="6_j68a2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3gix2"]
 texture = ExtResource("1_e4eyg")
@@ -52,25 +52,27 @@ tile_set = SubResource("TileSet_4edpx")
 tile_map_data = PackedByteArray("AAAAAAQAAQAAAAAAAAABAAQAAQAAAAAAAAACAAQAAQAAAAAAAAADAAQAAQAAAAAAAAAEAAQAAQAAAAAAAAAFAAQAAQAAAAAAAAAGAAQAAQAAAAAAAAAHAAQAAQAAAAAAAAAIAAQAAQAAAAAAAAA=")
 tile_set = SubResource("TileSet_vgj8q")
 
-[node name="baseEnvironment" parent="." unique_id=1937754658 instance=ExtResource("5_tba4a")]
-position = Vector2(361, 412)
+[node name="baseEnvironment" parent="." unique_id=1937754658 instance=ExtResource("4_3gix2")]
+position = Vector2(93, 425)
 
-[node name="baseEnvironment2" parent="." unique_id=1639924208 instance=ExtResource("5_tba4a")]
-position = Vector2(572, 410)
+[node name="stone2" parent="." unique_id=752612239 instance=ExtResource("6_j68a2")]
+position = Vector2(275, 420)
 
 [node name="player" parent="." unique_id=1405381426 instance=ExtResource("3_sybje")]
-position = Vector2(163, 385)
+position = Vector2(460, 378)
 scale = Vector2(0.5, 0.5)
 JUMP_VELOCITY = -600.0
 
-[node name="robot_1" parent="." unique_id=179062141 instance=ExtResource("4_3gix2")]
-position = Vector2(834, 382)
-lives = 1
+[node name="robot_1_N" parent="." unique_id=179062141 instance=ExtResource("5_tba4a")]
+position = Vector2(783, 380)
+collision_mask = 11
+lives = 10
 
-[node name="robot_2" parent="." unique_id=1971163732 instance=ExtResource("4_3gix2")]
-position = Vector2(1046, 383)
-lives = 2
+[node name="robot_1_N2" parent="." unique_id=1675456730 instance=ExtResource("5_tba4a")]
+position = Vector2(925, 380)
+collision_mask = 11
 
-[node name="batery" parent="." unique_id=434800692 instance=ExtResource("6_v5l3p")]
-position = Vector2(459, 313)
-scale = Vector2(0.5, 0.5)
+[node name="robot_1_N3" parent="." unique_id=1518670551 instance=ExtResource("5_tba4a")]
+position = Vector2(1066, 379)
+collision_mask = 11
+lives = 10

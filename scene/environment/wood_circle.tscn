@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://c5qr33nk76c56"]
+
+[ext_resource type="PackedScene" uid="uid://cv33stptl8bru" path="res://scene/environment/base_environment.tscn" id="1_ncjqe"]
+[ext_resource type="Script" uid="uid://p58lvxe07g88" path="res://code/environment/wood_circle.gd" id="2_a2ay3"]
+[ext_resource type="Texture2D" uid="uid://dptryr7fghmgy" path="res://assets/environment/окружение.svg" id="2_pth8t"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ncjqe"]
+atlas = ExtResource("2_pth8t")
+region = Rect2(0, 260, 257, 254)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pth8t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ncjqe")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pth8t"]
+radius = 101.03094
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ncjqe"]
+size = Vector2(204, 205)
+
+[node name="baseEnvironment" unique_id=1937754658 instance=ExtResource("1_ncjqe")]
+script = ExtResource("2_a2ay3")
+lives = 10
+name_obj = "wood_circle"
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1127460760]
+sprite_frames = SubResource("SpriteFrames_pth8t")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=2135397130]
+position = Vector2(7, -22.5)
+shape = SubResource("CircleShape2D_pth8t")
+
+[node name="CollisionShape2D" parent="Area2D" parent_id_path=PackedInt32Array(253541027) index="0" unique_id=513640811]
+position = Vector2(-10.5, 25.5)
+shape = SubResource("RectangleShape2D_ncjqe")

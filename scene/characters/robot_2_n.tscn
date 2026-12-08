@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://cljef82ixe40y"]
+
+[ext_resource type="PackedScene" uid="uid://c2xpyfth0taea" path="res://scene/characters/robot_1_N.tscn" id="1_1ctme"]
+[ext_resource type="Texture2D" uid="uid://dmv7r1csimoas" path="res://assets/character/монстры.svg" id="2_jah8c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f8tsa"]
+atlas = ExtResource("2_jah8c")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1g12r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f8tsa")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_eh2gv"]
+radius = 57.0
+height = 140.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ceod4"]
+size = Vector2(149, 123)
+
+[node name="robot_2_N" unique_id=179062141 instance=ExtResource("1_1ctme")]
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1127122836]
+position = Vector2(3, -70)
+sprite_frames = SubResource("SpriteFrames_1g12r")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=142904786]
+position = Vector2(-1, 1)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_eh2gv")
+
+[node name="Area2D" parent="." index="2" unique_id=73044071]
+position = Vector2(3, -70)
+
+[node name="CollisionShape2D" parent="Area2D" index="0" unique_id=427263306]
+position = Vector2(-3.5, 70.5)
+shape = SubResource("RectangleShape2D_ceod4")

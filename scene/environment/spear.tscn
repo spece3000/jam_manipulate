@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://uvrvnl3hpy3s"]
+
+[ext_resource type="PackedScene" uid="uid://cv33stptl8bru" path="res://scene/environment/base_environment.tscn" id="1_vfn6g"]
+[ext_resource type="Script" uid="uid://bp26gapv8etcr" path="res://code/environment/spear.gd" id="2_kkso5"]
+[ext_resource type="Texture2D" uid="uid://dptryr7fghmgy" path="res://assets/environment/окружение.svg" id="3_0qk42"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j0i5j"]
+atlas = ExtResource("3_0qk42")
+region = Rect2(514, 514, 257, 254)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4vu25"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j0i5j")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qxc6w"]
+size = Vector2(288, 52)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k814y"]
+size = Vector2(298, 64)
+
+[node name="spear" unique_id=1937754658 instance=ExtResource("1_vfn6g")]
+script = ExtResource("2_kkso5")
+lives = 20
+damage = 3
+name_obj = "spear"
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1127460760]
+position = Vector2(11.499999, -8)
+rotation = 0.8637989
+sprite_frames = SubResource("SpriteFrames_4vu25")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=2135397130]
+position = Vector2(-6, 0)
+shape = SubResource("RectangleShape2D_qxc6w")
+
+[node name="CollisionShape2D" parent="Area2D" parent_id_path=PackedInt32Array(253541027) index="0" unique_id=513640811]
+position = Vector2(-23.5, 47)
+shape = SubResource("RectangleShape2D_k814y")

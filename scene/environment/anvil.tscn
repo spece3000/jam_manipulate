@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://7lypirncqx45"]
+
+[ext_resource type="PackedScene" uid="uid://cv33stptl8bru" path="res://scene/environment/base_environment.tscn" id="1_upguc"]
+[ext_resource type="Texture2D" uid="uid://dptryr7fghmgy" path="res://assets/environment/окружение.svg" id="2_6ro1u"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ieaea"]
+atlas = ExtResource("2_6ro1u")
+region = Rect2(257, 260, 257, 254)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_p5j68"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ieaea")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m0fyi"]
+size = Vector2(226, 220)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dqf7l"]
+size = Vector2(255, 245)
+
+[node name="anvil" unique_id=1937754658 instance=ExtResource("1_upguc")]
+lives = 30
+damage = 4
+name_obj = "anvil"
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1127460760]
+sprite_frames = SubResource("SpriteFrames_p5j68")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=2135397130]
+position = Vector2(15, -35)
+shape = SubResource("RectangleShape2D_m0fyi")
+
+[node name="CollisionShape2D" parent="Area2D" parent_id_path=PackedInt32Array(253541027) index="0" unique_id=513640811]
+position = Vector2(-6, 11.5)
+shape = SubResource("RectangleShape2D_dqf7l")

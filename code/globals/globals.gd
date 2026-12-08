@@ -2,7 +2,7 @@ extends Node
 
 var quanyity = 0
 var ability = [false, false, false, false]
-# 0 прыжок 1 притягивание пуль 2 крафт 3 притягивание врагов
+# 0 прыжок 1 крафт 2 парирование 3 притягивание врагов
 
 var pickup_cooldown = 0.0
 var cooldown = 2.0

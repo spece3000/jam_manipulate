@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cka21imx07yqd"]
+
+[ext_resource type="PackedScene" uid="uid://cv33stptl8bru" path="res://scene/environment/base_environment.tscn" id="1_kmlyn"]
+[ext_resource type="Texture2D" uid="uid://dptryr7fghmgy" path="res://assets/environment/окружение.svg" id="2_2j1q1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4vv6y"]
+atlas = ExtResource("2_2j1q1")
+region = Rect2(0, 514, 257, 254)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ghky8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4vv6y")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5thqj"]
+size = Vector2(196.9992, 129)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_njupq"]
+size = Vector2(211.00482, 175.00214)
+
+[node name="rail" unique_id=1937754658 instance=ExtResource("1_kmlyn")]
+rotation = -0.0028353005
+lives = 20
+damage = 5
+name_obj = "rail"
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1127460760]
+position = Vector2(18.500002, -9.999998)
+rotation = 0.91565216
+sprite_frames = SubResource("SpriteFrames_ghky8")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=2135397130]
+position = Vector2(0.51700974, -5.500001)
+shape = SubResource("RectangleShape2D_5thqj")
+
+[node name="CollisionShape2D" parent="Area2D" parent_id_path=PackedInt32Array(253541027) index="0" unique_id=513640811]
+position = Vector2(-16.002842, 45.507103)
+rotation = 0.0042165043
+shape = SubResource("RectangleShape2D_njupq")

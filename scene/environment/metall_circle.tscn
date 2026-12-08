@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://hvnvd1krinrl"]
+
+[ext_resource type="PackedScene" uid="uid://c5qr33nk76c56" path="res://scene/environment/wood_circle.tscn" id="1_nxhqf"]
+[ext_resource type="Texture2D" uid="uid://dptryr7fghmgy" path="res://assets/environment/окружение.svg" id="2_6e7ef"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vqkqd"]
+atlas = ExtResource("2_6e7ef")
+region = Rect2(257, 514, 257, 254)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_slvhb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vqkqd")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qfbxn"]
+radius = 81.00154
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5to2t"]
+size = Vector2(218, 217)
+
+[node name="metall_circle" unique_id=1937754658 instance=ExtResource("1_nxhqf")]
+lives = 15
+damage = 5
+name_obj = "metall_circle"
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1127460760]
+sprite_frames = SubResource("SpriteFrames_slvhb")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=2135397130]
+position = Vector2(11, -22.5)
+shape = SubResource("CircleShape2D_qfbxn")
+
+[node name="CollisionShape2D" parent="Area2D" parent_id_path=PackedInt32Array(253541027) index="0" unique_id=513640811]
+position = Vector2(-4.5, 19.5)
+shape = SubResource("RectangleShape2D_5to2t")
